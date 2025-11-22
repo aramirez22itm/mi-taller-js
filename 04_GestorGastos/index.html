@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>4. Gestor de Gastos MVC Corregido</title>
+    <style>
+        ul { list-style: none; padding: 0; }
+        #summaryOutput h3 { color: #2980b9; }
+    </style>
+</head>
+<body>
+    <h1>Gestor de Gastos</h1>
+
+    <h2>1. Registrar Gasto</h2>
+    <form id="expenseForm">
+        <label for="description">Descripción:</label>
+        <input type="text" id="description" required><br><br>
+
+        <label for="amount">Monto ($):</label>
+        <input type="number" id="amount" step="0.01" min="0" required><br><br>
+
+        <label for="category">Categoría:</label>
+        <select id="category" required>
+            <option value="">Seleccione</option>
+            <option value="Comida">Comida</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Servicios">Servicios</option>
+            <option value="Otros">Otros</option>
+        </select><br><br>
+        
+        <label for="date">Fecha:</label>
+        <input type="date" id="date" required><br><br>
+        
+        <button type="submit">Agregar Gasto</button>
+    </form>
+    
+    <hr>
+    
+    <h2>2. Resumen Mensual</h2>
+    <div id="summaryOutput">
+        </div>
+    
+    <hr>
+    
+    <h3>Lista de Gastos Registrados</h3>
+    <ul id="expenseList">
+        </ul>
+
+
+    <script>
+        // Establecer la fecha de hoy automáticamente
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+        });
+    </script>
+    <script src="ExpenseModel.js"></script>
+    <script src="ExpenseView.js"></script>
+    <script src="ExpenseController.js"></script>
+    <script>
+        // Inicialización
+        const app = new ExpenseController(new ExpenseModel(), new ExpenseView());
+    </script>
+</body>
+</html>

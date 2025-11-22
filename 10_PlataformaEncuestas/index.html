@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plataforma de Encuestas MVC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>Plataforma de Encuestas (MVC)</h1>
+
+    <div class="layout">
+      <!-- COLUMNA 1: CREAR ENCUESTA -->
+      <section class="panel">
+        <h2>Crear nueva encuesta</h2>
+
+        <div class="form-group">
+          <label for="surveyTitle">Título</label>
+          <input id="surveyTitle" type="text" placeholder="Satisfacción del curso, opinión del producto..." />
+        </div>
+
+        <div class="form-group">
+          <label for="surveyQuestion">Pregunta</label>
+          <input id="surveyQuestion" type="text" placeholder="¿Qué tan satisfecho estás?" />
+        </div>
+
+        <div class="form-group">
+          <label>Opciones</label>
+          <div id="optionsContainer" class="options-container">
+            <!-- Aquí se agregan inputs de opciones dinámicamente -->
+          </div>
+          <button id="addOptionBtn" class="secondary-btn" type="button">+ Agregar opción</button>
+        </div>
+
+        <button id="saveSurveyBtn" class="primary-btn" type="button">Guardar encuesta</button>
+        <p id="createMessage" class="message"></p>
+      </section>
+
+      <!-- COLUMNA 2: RESPONDER Y RESULTADOS -->
+      <section class="panel">
+        <h2>Responder encuesta</h2>
+
+        <div class="form-group">
+          <label for="surveySelect">Encuesta:</label>
+          <select id="surveySelect">
+            <option value="">-- No hay encuestas --</option>
+          </select>
+        </div>
+
+        <div id="questionContainer" class="question-container">
+          <!-- Pregunta y opciones (radios) aquí -->
+        </div>
+
+        <button id="submitAnswerBtn" class="primary-btn" type="button" disabled>Enviar respuesta</button>
+        <p id="answerMessage" class="message"></p>
+
+        <hr />
+
+        <h2>Resultados</h2>
+        <div id="resultsContainer" class="results-container">
+          <!-- Tabla de resultados -->
+        </div>
+        <canvas id="resultsChart" width="400" height="220"></canvas>
+      </section>
+    </div>
+  </div>
+
+  <script src="encuestas-mvc.js"></script>
+</body>
+</html>

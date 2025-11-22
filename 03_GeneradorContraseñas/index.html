@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>3. Generador de Contraseñas MVC</title>
+</head>
+<body>
+    <h1>Generador de Contraseñas Seguras</h1>
+    <div>
+        <label for="passwordLength">Longitud: </label>
+        <input type="number" id="passwordLength" min="4" max="30" value="12">
+    </div>
+    <br>
+    <div>
+        <input type="checkbox" id="includeLowercase" class="option-checkbox" checked>
+        <label for="includeLowercase">Minúsculas (a-z)</label><br>
+
+        <input type="checkbox" id="includeUppercase" class="option-checkbox" checked>
+        <label for="includeUppercase">Mayúsculas (A-Z)</label><br>
+
+        <input type="checkbox" id="includeNumbers" class="option-checkbox" checked>
+        <label for="includeNumbers">Números (0-9)</label><br>
+
+        <input type="checkbox" id="includeSymbols" class="option-checkbox">
+        <label for="includeSymbols">Símbolos (!@#$)</label>
+    </div>
+    <br>
+    <button id="generateBtn">Generar Nueva Contraseña</button>
+    <hr>
+    <label for="passwordOutput">Contraseña Generada:</label>
+    <input type="text" id="passwordOutput" readonly size="40">
+
+    <script src="PasswordModel.js"></script>
+    <script src="PasswordView.js"></script>
+    <script src="PasswordController.js"></script>
+    <script>
+        // Inicialización
+        const app = new PasswordController(new PasswordModel(), new PasswordView());
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>7. Calendario de Eventos MVC Corregido</title>
+    <style>
+        .event-card { 
+            border: 1px solid #2980b9; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            background-color: #f8f9fa;
+        }
+        .event-card h3 { color: #34495e; margin-top: 0; }
+        .actions button { margin-right: 10px; padding: 5px 10px; cursor: pointer; }
+        .edit-btn { background-color: #f39c12; color: white; border: none; }
+        .delete-btn { background-color: #e74c3c; color: white; border: none; }
+        .form-container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .form-container input, .form-container textarea, .form-container select { width: 100%; padding: 8px; margin: 5px 0 10px 0; box-sizing: border-box; }
+        .form-container button { padding: 10px 15px; background-color: #2ecc71; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Calendario de Eventos</h1>
+
+    <button id="addEventBtn">Agregar Nuevo Evento</button>
+    <hr>
+
+    <div class="form-container">
+        <h2 id="formTitle">Agregar Nuevo Evento</h2>
+        <form id="eventForm">
+            <input type="hidden" id="eventId"> <label for="eventTitle">Título:</label>
+            <input type="text" id="eventTitle" required><br>
+
+            <label for="eventDate">Fecha:</label>
+            <input type="date" id="eventDate" required><br>
+
+            <label for="eventTime">Hora:</label>
+            <input type="time" id="eventTime" required><br>
+
+            <label for="eventReminder">Recordatorio (minutos antes):</label>
+            <select id="eventReminder">
+                <option value="0">Sin Recordatorio</option>
+                <option value="5">5 minutos antes</option>
+                <option value="15">15 minutos antes</option>
+                <option value="30">30 minutos antes</option>
+                <option value="60">1 hora antes</option>
+            </select><br>
+
+            <label for="eventDetails">Detalles/Notas:</label>
+            <textarea id="eventDetails" rows="3"></textarea><br>
+
+            <button type="submit" id="saveEventBtn">Crear Evento</button>
+        </form>
+    </div>
+    
+    <hr>
+    
+    <h2>Próximos Eventos y Notificaciones</h2>
+    <div id="eventsContainer">
+        </div>
+
+
+    <script src="CalendarModel.js"></script>
+    <script src="CalendarView.js"></script>
+    <script src="CalendarController.js"></script>
+    <script>
+        // Inicialización
+        const app = new CalendarController(new CalendarModel(), new CalendarView());
+    </script>
+</body>
+</html>

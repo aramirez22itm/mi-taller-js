@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Lista de Tareas MVC Corregida</title>
+    <style>
+        /* Estilos para que el estado de completado se vea */
+        .complete-item { 
+            text-decoration: line-through; 
+            color: gray; 
+            background-color: #f9f9f9;
+        }
+        #taskList { list-style: none; padding: 0; }
+        li { 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            display: flex; 
+            align-items: center; 
+            border-radius: 4px;
+        }
+        span { flex-grow: 1; margin: 0 10px; }
+        .delete-btn { 
+            background: #e74c3c; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            cursor: pointer;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+    <form>
+        <input id="taskInput" type="text" placeholder="Nueva tarea" required>
+        <button type="submit">Agregar Tarea</button>
+    </form>
+    <ul id="taskList">
+        </ul>
+
+    <script src="Model.js"></script>
+    <script src="View.js"></script>
+    <script src="Controller.js"></script>
+    <script>
+        // Inicialización
+        const app = new TaskController(new TaskModel(), new TaskView());
+    </script>
+</body>
+</html>

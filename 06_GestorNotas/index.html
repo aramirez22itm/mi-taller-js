@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>6. Gestor de Notas MVC Corregido</title>
+    <style>
+        .note { 
+            border: 1px solid #3498db; /* Borde azul */
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            position: relative; 
+            background-color: #f8f8f8;
+        }
+        .note h3 { margin-top: 0; color: #2980b9; }
+        .category-tag { 
+            font-size: 0.8em; 
+            color: #7f8c8d;
+            background-color: #ecf0f1;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        .delete-btn { 
+            background: #e74c3c; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        #notesContainer { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestor de Notas</h1>
+
+    <h2>Nueva Nota</h2>
+    <form id="noteForm">
+        <label for="noteTitle">Título:</label>
+        <input type="text" id="noteTitle" required><br><br>
+
+        <label for="noteCategory">Categoría:</label>
+        <select id="noteCategory" required>
+            <option value="General">General</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Personal">Personal</option>
+            <option value="Ideas">Ideas</option>
+        </select><br><br>
+
+        <label for="noteContent">Contenido:</label>
+        <textarea id="noteContent" rows="5" required></textarea><br><br>
+
+        <button type="submit">Guardar Nota</button>
+    </form>
+    
+    <hr>
+
+    <h2>Buscar y Filtrar Notas</h2>
+    <input type="text" id="searchQuery" placeholder="Buscar por título o contenido">
+    
+    <select id="categoryFilter">
+        <option value="all">Todas las Categorías</option>
+        <option value="General">General</option>
+        <option value="Trabajo">Trabajo</option>
+        <option value="Personal">Personal</option>
+        <option value="Ideas">Ideas</option>
+    </select>
+    
+    <hr>
+    
+    <h2>Notas Guardadas</h2>
+    <div id="notesContainer">
+        </div>
+
+    <script src="NotesModel.js"></script>
+    <script src="NotesView.js"></script>
+    <script src="NotesController.js"></script>
+    <script>
+        // Inicialización
+        const app = new NotesController(new NotesModel(), new NotesView());
+    </script>
+</body>
+</html>

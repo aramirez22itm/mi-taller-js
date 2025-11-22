@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>5. Sistema de Reservas MVC Corregido</title>
+    <style>
+        .slot-btn { padding: 10px; margin: 5px; cursor: pointer; border: 1px solid #2980b9; background-color: #ecf0f1; border-radius: 5px; }
+        .slot-btn:hover { background-color: #bdc3c7; }
+        #reservationList { list-style: none; padding: 0; }
+    </style>
+</head>
+<body>
+    <h1>Sistema de Reservas</h1>
+
+    <h2>1. Seleccionar Fecha</h2>
+    <label for="reservationDate">Fecha:</label>
+    <input type="date" id="reservationDate" required><br><br>
+
+    <h3>Horarios Disponibles (Haz clic para seleccionar):</h3>
+    <div id="slotsContainer">
+        <p>Selecciona una fecha para ver la disponibilidad.</p>
+    </div>
+    
+    <hr>
+
+    <h2>2. Confirmar Reserva</h2>
+    <form id="bookingForm">
+        <label>Horario Seleccionado:</label>
+        <span id="timeSelected" style="font-weight: bold; color: #27ae60;">(Selecciona un horario)</span>
+        
+        <input type="hidden" id="reservationTime" required>
+        <br><br>
+
+        <label for="userName">Tu Nombre:</label>
+        <input type="text" id="userName" required><br><br>
+        
+        <button type="submit">Confirmar Reserva</button>
+    </form>
+    
+    <div id="messageOutput"></div>
+    
+    <hr>
+    
+    <h2>Reservas Realizadas</h2>
+    <ul id="reservationList">
+        </ul>
+
+
+    <script>
+        // Establecer la fecha de hoy automáticamente al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('reservationDate');
+            dateInput.value = today;
+            // No iniciamos la aplicación aquí, se inicia al final
+        });
+    </script>
+    <script src="BookingModel.js"></script>
+    <script src="BookingView.js"></script>
+    <script src="BookingController.js"></script>
+    <script>
+        // Inicialización de la aplicación
+        const app = new BookingController(new BookingModel(), new BookingView());
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Juego de Memoria MVC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <h1>Juego de Memoria (MVC)</h1>
+
+    <div class="controls">
+      <label for="levelSelect">Dificultad:</label>
+      <select id="levelSelect">
+        <option value="easy">Fácil (4x4)</option>
+        <option value="medium">Media (4x6)</option>
+        <option value="hard">Difícil (6x6)</option>
+      </select>
+
+      <button id="restartBtn">Reiniciar</button>
+    </div>
+
+    <div class="stats">
+      <span>Movimientos: <strong id="moves">0</strong></span>
+      <span>Tiempo: <strong id="time">0s</strong></span>
+      <span>Puntaje: <strong id="score">0</strong></span>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div id="message" class="message"></div>
+
+  </div> <!-- FIN DEL .APP -->
+
+  <script src="memory-mvc.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>11. Cronómetro Online MVC</title>
+    <style>
+        #timeDisplay { font-size: 4em; font-family: monospace; }
+        #controls button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #lapList { list-style: none; padding: 0; }
+        #lapList li { border-bottom: 1px solid #eee; padding: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Cronómetro Online</h1>
+
+    <div id="timeDisplay">00:00:00</div>
+    
+    <div id="controls">
+        <button id="startBtn">Iniciar</button>
+        <button id="pauseBtn" disabled>Pausar</button>
+        <button id="resetBtn">Reiniciar</button>
+        <button id="lapBtn" disabled>Vuelta</button>
+    </div>
+    
+    <hr>
+    
+    <h2>Tiempos de Vuelta</h2>
+    <ul id="lapList">
+        </ul>
+
+
+    <script src="StopwatchModel.js"></script>
+    <script src="StopwatchView.js"></script>
+    <script src="StopwatchController.js"></script>
+    <script>
+        // Inicialización
+        const app = new StopwatchController(new StopwatchModel(), new StopwatchView());
+    </script>
+</body>
+</html>
